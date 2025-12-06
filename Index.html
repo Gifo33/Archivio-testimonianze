@@ -1,0 +1,778 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Archivio delle Testimonianze</title>
+    <style>
+        /* Smooth Scrolling */
+        html {
+            scroll-behavior: smooth;
+        }
+        /* Design System Variables - The Godfather Aesthetic */
+        :root {
+            --color-primary-dark: #0a0e27;
+            --color-secondary-dark: #1a1f3a;
+            --color-accent-gold: #d4af37;
+            --color-accent-cream: #f5f1e8;
+            --color-text-primary: #ffffff;
+            --color-text-secondary: #e0e0e0;
+            --color-border-subtle: rgba(212, 175, 55, 0.2);
+            --color-shadow: rgba(0, 0, 0, 0.5);
+            --font-family-serif: 'Playfair Display', 'Georgia', serif;
+            --font-family-sans: 'Lato', -apple-system, BlinkMacSystemFont, sans-serif;
+            --transition-smooth: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+            --shadow-elevated: 0 10px 40px rgba(0, 0, 0, 0.6);
+            --shadow-subtle: 0 4px 12px rgba(0, 0, 0, 0.4);
+        }
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: var(--font-family-sans);
+            background: linear-gradient(135deg, var(--color-primary-dark) 0%, #000000 50%, var(--color-secondary-dark) 100%);
+            color: var(--color-text-primary);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            overflow-x: hidden;
+            position: relative;
+        }
+        /* Subtle texture overlay */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url("image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.02'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+            opacity: 0.3;
+            pointer-events: none;
+            z-index: 0;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+            width: 100%;
+            position: relative;
+            z-index: 1;
+        }
+        /* Header Section */
+        header {
+            text-align: center;
+            padding: 80px 24px 60px;
+            position: relative;
+        }
+        .header-ornament {
+            width: 80px;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--color-accent-gold), transparent);
+            margin: 0 auto 32px;
+            position: relative;
+        }
+        .header-ornament::before,
+        .header-ornament::after {
+            content: '';
+            position: absolute;
+            width: 8px;
+            height: 8px;
+            background: var(--color-accent-gold);
+            border-radius: 50%;
+            top: -3px;
+        }
+        .header-ornament::before {
+            left: 0;
+        }
+        .header-ornament::after {
+            right: 0;
+        }
+        h1 {
+            font-family: var(--font-family-serif);
+            font-size: clamp(2rem, 5vw, 4rem);
+            font-weight: 700;
+            letter-spacing: 0.05em;
+            margin-bottom: 24px;
+            color: var(--color-text-primary);
+            text-shadow: 0 4px 20px rgba(0, 0, 0, 0.8);
+            line-height: 1.2;
+        }
+        .subtitle {
+            font-family: var(--font-family-sans);
+            font-size: clamp(1rem, 2.5vw, 1.25rem);
+            color: var(--color-text-secondary);
+            font-weight: 300;
+            letter-spacing: 0.03em;
+            max-width: 700px;
+            margin: 0 auto;
+            line-height: 1.6;
+        }
+
+        /* NEW: Cosa Ne Sai? Section */
+        .intro-section {
+            min-height: 100vh;
+            padding: 80px 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            background: rgba(10, 14, 39, 0.4);
+            border-bottom: 1px solid var(--color-border-subtle);
+        }
+        .intro-container {
+            max-width: 900px;
+            margin: 0 auto;
+            text-align: center;
+        }
+        .intro-header {
+            margin-bottom: 48px;
+        }
+        .intro-title {
+            font-family: var(--font-family-serif);
+            font-size: clamp(2.5rem, 6vw, 4rem);
+            font-weight: 700;
+            letter-spacing: 0.08em;
+            margin-bottom: 24px;
+            color: var(--color-accent-gold);
+            text-shadow: 0 4px 20px rgba(0, 0, 0, 0.8);
+        }
+        .intro-description {
+            font-size: clamp(1rem, 2vw, 1.125rem);
+            color: var(--color-text-secondary);
+            line-height: 1.8;
+            max-width: 700px;
+            margin: 0 auto 48px;
+            font-weight: 300;
+        }
+        .intro-button {
+            display: inline-block;
+            padding: 16px 48px;
+            background: transparent;
+            color: var(--color-accent-gold);
+            text-decoration: none;
+            font-family: var(--font-family-sans);
+            font-size: 1rem;
+            font-weight: 600;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            border: 2px solid var(--color-accent-gold);
+            border-radius: 4px;
+            transition: var(--transition-smooth);
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+            min-width: 180px;
+        }
+        .intro-button::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            border-radius: 50%;
+            background: var(--color-accent-gold);
+            transform: translate(-50%, -50%);
+            transition: width 0.5s ease, height 0.5s ease;
+            z-index: -1;
+        }
+        .intro-button:hover {
+            color: var(--color-primary-dark);
+            border-color: var(--color-accent-gold);
+            box-shadow: 0 0 25px rgba(212, 175, 55, 0.6);
+        }
+        .intro-button:hover::before {
+            width: 300%;
+            height: 300%;
+        }
+        .intro-button:focus {
+            outline: 2px solid var(--color-accent-gold);
+            outline-offset: 4px;
+        }
+        .intro-ornament {
+            width: 100px;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--color-accent-gold), transparent);
+            margin: 0 auto 40px;
+            position: relative;
+        }
+        .intro-ornament::before,
+        .intro-ornament::after {
+            content: '';
+            position: absolute;
+            width: 6px;
+            height: 6px;
+            background: var(--color-accent-gold);
+            border-radius: 50%;
+            top: -2px;
+        }
+        .intro-ornament::before {
+            left: 0;
+        }
+        .intro-ornament::after {
+            right: 0;
+        }
+
+        /* Main Content Section */
+        main {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 40px 24px 80px;
+        }
+        .categories-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 32px;
+            width: 100%;
+            max-width: 1100px;
+        }
+        /* Category Cards with Buttons */
+        .category-card {
+            background: rgba(26, 31, 58, 0.6);
+            border: 1px solid var(--color-border-subtle);
+            border-radius: 8px;
+            padding: 40px 32px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            transition: var(--transition-smooth);
+            box-shadow: var(--shadow-subtle);
+            backdrop-filter: blur(10px);
+        }
+        .category-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(212, 175, 55, 0.05) 0%, transparent 60%);
+            opacity: 0;
+            transition: var(--transition-smooth);
+            z-index: 0;
+        }
+        .category-card:hover {
+            transform: translateY(-8px);
+            border-color: var(--color-accent-gold);
+            box-shadow: var(--shadow-elevated), 0 0 30px rgba(212, 175, 55, 0.3);
+        }
+        .category-card:hover::before {
+            opacity: 1;
+        }
+        .category-content {
+            position: relative;
+            z-index: 1;
+        }
+        .category-icon {
+            width: 60px;
+            height: 60px;
+            margin: 0 auto 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 2px solid var(--color-accent-gold);
+            border-radius: 50%;
+            font-size: 24px;
+            color: var(--color-accent-gold);
+            transition: var(--transition-smooth);
+        }
+        .category-card:hover .category-icon {
+            transform: scale(1.1) rotate(5deg);
+            box-shadow: 0 0 20px rgba(212, 175, 55, 0.5);
+        }
+        .category-title {
+            font-family: var(--font-family-serif);
+            font-size: clamp(1.25rem, 2vw, 1.5rem);
+            font-weight: 700;
+            letter-spacing: 0.08em;
+            margin-bottom: 16px;
+            color: var(--color-text-primary);
+            line-height: 1.3;
+        }
+        .category-description {
+            font-size: 0.95rem;
+            color: var(--color-text-secondary);
+            line-height: 1.6;
+            margin-bottom: 28px;
+            font-weight: 300;
+        }
+        /* Button Styling */
+        .category-button {
+            /* ==========================================
+               INSERISCI IL TUO LINK QUI (href attribute)
+               Replace href="#" with your actual link
+               ========================================== */
+            display: inline-block;
+            padding: 14px 36px;
+            background: transparent;
+            color: var(--color-accent-gold);
+            text-decoration: none;
+            font-family: var(--font-family-sans);
+            font-size: 0.95rem;
+            font-weight: 600;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            border: 2px solid var(--color-accent-gold);
+            border-radius: 4px;
+            transition: var(--transition-smooth);
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+        }
+        .category-button::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            border-radius: 50%;
+            background: var(--color-accent-gold);
+            transform: translate(-50%, -50%);
+            transition: width 0.5s ease, height 0.5s ease;
+            z-index: -1;
+        }
+        .category-button:hover {
+            color: var(--color-primary-dark);
+            border-color: var(--color-accent-gold);
+            box-shadow: 0 0 25px rgba(212, 175, 55, 0.6);
+        }
+        .category-button:hover::before {
+            width: 300%;
+            height: 300%;
+        }
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 40px 24px;
+            border-top: 1px solid var(--color-border-subtle);
+            position: relative;
+            z-index: 1;
+        }
+        .footer-ornament {
+            width: 60px;
+            height: 1px;
+            background: var(--color-accent-gold);
+            margin: 0 auto 20px;
+            opacity: 0.5;
+        }
+        footer p {
+            font-size: 0.875rem;
+            color: var(--color-text-secondary);
+            font-weight: 300;
+            letter-spacing: 0.05em;
+        }
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .categories-grid {
+                grid-template-columns: 1fr;
+                gap: 24px;
+            }
+            header {
+                padding: 60px 20px 40px;
+            }
+            main {
+                padding: 20px 20px 60px;
+            }
+            .category-card {
+                padding: 32px 24px;
+            }
+            .intro-section {
+                padding: 60px 20px;
+                min-height: auto;
+            }
+            .intro-button {
+                width: 100%;
+                max-width: 300px;
+            }
+        }
+        /* Accessibility and Polish */
+        .category-button:focus {
+            outline: 2px solid var(--color-accent-gold);
+            outline-offset: 4px;
+        }
+        ::selection {
+            background: var(--color-accent-gold);
+            color: var(--color-primary-dark);
+        }
+        /* Content Sections */
+        .content-section {
+            min-height: 100vh;
+            padding: 80px 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            border-top: 1px solid var(--color-border-subtle);
+        }
+        .content-section:nth-of-type(odd) {
+            background: rgba(10, 14, 39, 0.4);
+        }
+        .content-section:nth-of-type(even) {
+            background: rgba(26, 31, 58, 0.4);
+        }
+        .section-container {
+            max-width: 900px;
+            margin: 0 auto;
+            text-align: center;
+        }
+        .section-header {
+            margin-bottom: 32px;
+        }
+        .section-title {
+            font-family: var(--font-family-serif);
+            font-size: clamp(2rem, 4vw, 3rem);
+            font-weight: 700;
+            letter-spacing: 0.08em;
+            margin-bottom: 24px;
+            color: var(--color-accent-gold);
+            text-shadow: 0 4px 20px rgba(0, 0, 0, 0.8);
+        }
+        .section-description {
+            font-size: clamp(1rem, 2vw, 1.125rem);
+            color: var(--color-text-secondary);
+            line-height: 1.8;
+            max-width: 700px;
+            margin: 0 auto 48px;
+            font-weight: 300;
+        }
+        .section-buttons {
+            display: flex;
+            gap: 24px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-bottom: 48px;
+        }
+        .section-button {
+            display: inline-block;
+            padding: 16px 48px;
+            background: transparent;
+            color: var(--color-accent-gold);
+            text-decoration: none;
+            font-family: var(--font-family-sans);
+            font-size: 1rem;
+            font-weight: 600;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            border: 2px solid var(--color-accent-gold);
+            border-radius: 4px;
+            transition: var(--transition-smooth);
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+            min-width: 180px;
+        }
+        .section-button::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            border-radius: 50%;
+            background: var(--color-accent-gold);
+            transform: translate(-50%, -50%);
+            transition: width 0.5s ease, height 0.5s ease;
+            z-index: -1;
+        }
+        .section-button:hover {
+            color: var(--color-primary-dark);
+            border-color: var(--color-accent-gold);
+            box-shadow: 0 0 25px rgba(212, 175, 55, 0.6);
+        }
+        .section-button:hover::before {
+            width: 300%;
+            height: 300%;
+        }
+        .section-button:focus {
+            outline: 2px solid var(--color-accent-gold);
+            outline-offset: 4px;
+        }
+        .back-to-top {
+            display: inline-block;
+            margin-top: 32px;
+            padding: 12px 32px;
+            background: rgba(26, 31, 58, 0.8);
+            color: var(--color-text-secondary);
+            text-decoration: none;
+            font-family: var(--font-family-sans);
+            font-size: 0.875rem;
+            font-weight: 500;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            border: 1px solid var(--color-border-subtle);
+            border-radius: 4px;
+            transition: var(--transition-smooth);
+        }
+        .back-to-top:hover {
+            background: rgba(212, 175, 55, 0.1);
+            border-color: var(--color-accent-gold);
+            color: var(--color-accent-gold);
+            transform: translateY(-3px);
+        }
+        .back-to-top:focus {
+            outline: 2px solid var(--color-accent-gold);
+            outline-offset: 4px;
+        }
+        /* Decorative elements for sections */
+        .section-ornament {
+            width: 100px;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--color-accent-gold), transparent);
+            margin: 0 auto 40px;
+            position: relative;
+        }
+        .section-ornament::before,
+        .section-ornament::after {
+            content: '';
+            position: absolute;
+            width: 6px;
+            height: 6px;
+            background: var(--color-accent-gold);
+            border-radius: 50%;
+            top: -2px;
+        }
+        .section-ornament::before {
+            left: 0;
+        }
+        .section-ornament::after {
+            right: 0;
+        }
+        @media (max-width: 768px) {
+            .content-section {
+                padding: 60px 20px;
+                min-height: auto;
+            }
+            .section-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+            .section-button {
+                width: 100%;
+                max-width: 300px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- NEW SECTION: Cosa Ne Sai? -->
+    <section class="intro-section">
+        <div class="intro-container">
+            <div class="intro-header">
+                <div class="intro-ornament"></div>
+                <h2 class="intro-title">COSA NE SAI?</h2>
+                <p class="intro-description">
+                    Metti alla prova la tua conoscenza sulla lotta alla mafia e sulla giustizia italiana
+                </p>
+            </div>
+            <!-- 
+            ═══════════════════════════════════════════════════════════════════
+            INSERISCI IL LINK PER IL QUIZ QUI
+            Sostituisci href="#" con il tuo link effettivo al quiz esterno
+            Esempio: href="https://quiz.example.com"
+            ═══════════════════════════════════════════════════════════════════
+            -->
+            <a href="https://gifo33.github.io/SondaggioMafia/" class="intro-button" aria-label="Accedi al quiz">
+                Quiz
+            </a>
+        </div>
+    </section>
+
+    <header id="top">
+        <div class="container">
+            <div class="header-ornament"></div>
+            <h1>ARCHIVIO DELLE TESTIMONIANZE</h1>
+            <p class="subtitle">Un archivio dedicato alla storia, alla memoria e alla giustizia</p>
+        </div>
+    </header>
+    <main>
+        <div class="container">
+            <div class="categories-grid">
+                <!-- Category 1: Uomini della Legge -->
+                <article class="category-card">
+                    <div class="category-content">
+                        <div class="category-icon">⚖</div>
+                        <h2 class="category-title">UOMINI DELLA LEGGE</h2>
+                        <p class="category-description">
+                            Storie di magistrati, forze dell'ordine e eroi della lotta antimafia
+                        </p>
+                        <!-- 
+                        =====================================================
+                        LINK INTERNO: Questo pulsante porta alla sezione dedicata
+                        ===================================================== 
+                        -->
+                        <a href="#uomini-della-legge" class="category-button" aria-label="Vai alla sezione Uomini della Legge">
+                            Esplora
+                        </a>
+                    </div>
+                </article>
+                <!-- Category 2: Collaboratori di Giustizia -->
+                <article class="category-card">
+                    <div class="category-content">
+                        <div class="category-icon">🕊</div>
+                        <h2 class="category-title">COLLABORATORI DI GIUSTIZIA</h2>
+                        <p class="category-description">
+                            Testimonianze di coloro che hanno scelto la strada della legalità
+                        </p>
+                        <!-- 
+                        =====================================================
+                        LINK INTERNO: Questo pulsante porta alla sezione dedicata
+                        ===================================================== 
+                        -->
+                        <a href="#collaboratori" class="category-button" aria-label="Vai alla sezione Collaboratori di Giustizia">
+                            Esplora
+                        </a>
+                    </div>
+                </article>
+                <!-- Category 3: Vittime di Mafia -->
+                <article class="category-card">
+                    <div class="category-content">
+                        <div class="category-icon">🕯</div>
+                        <h2 class="category-title">VITTIME DI MAFIA</h2>
+                        <p class="category-description">
+                            Memoria di chi ha perso la vita per la giustizia e il bene comune
+                        </p>
+                        <!-- 
+                        =====================================================
+                        LINK INTERNO: Questo pulsante porta alla sezione dedicata
+                        ===================================================== 
+                        -->
+                        <a href="#vittime" class="category-button" aria-label="Vai alla sezione Vittime di Mafia">
+                            Esplora
+                        </a>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </main>
+    <!-- Section 1: Uomini della Legge -->
+    <section id="uomini-della-legge" class="content-section">
+        <div class="section-container">
+            <div class="section-header">
+                <div class="section-ornament"></div>
+                <h2 class="section-title">UOMINI DELLA LEGGE</h2>
+                <p class="section-description">
+                    Storie di magistrati, forze dell'ordine e eroi della lotta antimafia che hanno dedicato le loro vite alla giustizia
+                </p>
+            </div>
+            <div class="section-buttons">
+                <!-- 
+                ═══════════════════════════════════════════════════════════════════
+                INSERISCI IL LINK PER I VIDEO - UOMINI DELLA LEGGE
+                Sostituisci href="#" con il tuo link effettivo ai video
+                Esempio: href="https://youtube.com/playlist?list=xxxxx"
+                oppure: href="video-uomini-della-legge.html"
+                ═══════════════════════════════════════════════════════════════════
+                -->
+                <a href="https://drive.google.com/drive/folders/12Z_Lgi2aO46-gCxZ0FGnnrc2IZZfvxDT?usp=sharing" class="section-button" aria-label="Guarda i video di Uomini della Legge">
+                    📹 Video
+                </a>
+                <!-- 
+                ═══════════════════════════════════════════════════════════════════
+                INSERISCI IL LINK PER I DOCUMENTI - UOMINI DELLA LEGGE
+                Sostituisci href="#" con il tuo link effettivo ai documenti
+                Esempio: href="https://drive.google.com/..."
+                oppure: href="documenti-uomini-della-legge.html"
+                ═══════════════════════════════════════════════════════════════════
+                -->
+                <a href="https://drive.google.com/drive/folders/1AeYKv0PZEsIB4VI_OACPH2cdJjNT1BdB?usp=sharing" class="section-button" aria-label="Consulta i documenti di Uomini della Legge">
+                    📄 Documenti
+                </a>
+            </div>
+            <a href="#top" class="back-to-top" aria-label="Torna all'inizio">
+                ↑ Torna all'inizio
+            </a>
+        </div>
+    </section>
+    <!-- Section 2: Collaboratori di Giustizia -->
+    <section id="collaboratori" class="content-section">
+        <div class="section-container">
+            <div class="section-header">
+                <div class="section-ornament"></div>
+                <h2 class="section-title">COLLABORATORI DI GIUSTIZIA</h2>
+                <p class="section-description">
+                    Testimonianze straordinarie di coloro che hanno scelto la strada della legalità e della collaborazione con la giustizia
+                </p>
+            </div>
+            <div class="section-buttons">
+                <!-- 
+                ═══════════════════════════════════════════════════════════════════
+                INSERISCI IL LINK PER I VIDEO - COLLABORATORI DI GIUSTIZIA
+                Sostituisci href="#" con il tuo link effettivo ai video
+                Esempio: href="https://youtube.com/playlist?list=xxxxx"
+                oppure: href="video-collaboratori.html"
+                ═══════════════════════════════════════════════════════════════════
+                -->
+                <a href="https://drive.google.com/drive/folders/1nyW2YtEB9AH0MgXy6a6cywIGsjC_rDH0?usp=sharing" class="section-button" aria-label="Guarda i video di Collaboratori di Giustizia">
+                    📹 Video
+                </a>
+                <!-- 
+                ═══════════════════════════════════════════════════════════════════
+                INSERISCI IL LINK PER I DOCUMENTI - COLLABORATORI DI GIUSTIZIA
+                Sostituisci href="#" con il tuo link effettivo ai documenti
+                Esempio: href="https://drive.google.com/..."
+                oppure: href="documenti-collaboratori.html"
+                ═══════════════════════════════════════════════════════════════════
+                -->
+                <a href="https://drive.google.com/drive/folders/1r2-GQwwNeQwf0mx1WJ_H0TS2sD3XUAtM?usp=sharing" class="section-button" aria-label="Consulta i documenti di Collaboratori di Giustizia">
+                    📄 Documenti
+                </a>
+            </div>
+            <a href="#top" class="back-to-top" aria-label="Torna all'inizio">
+                ↑ Torna all'inizio
+            </a>
+        </div>
+    </section>
+    <!-- Section 3: Vittime di Mafia -->
+    <section id="vittime" class="content-section">
+        <div class="section-container">
+            <div class="section-header">
+                <div class="section-ornament"></div>
+                <h2 class="section-title">VITTIME DI MAFIA</h2>
+                <p class="section-description">
+                    Un tributo alla memoria di chi ha perso la vita nella lotta contro la mafia e per il bene comune
+                </p>
+            </div>
+            <div class="section-buttons">
+                <!-- 
+                ═══════════════════════════════════════════════════════════════════
+                INSERISCI IL LINK PER I VIDEO - VITTIME DI MAFIA
+                Sostituisci href="#" con il tuo link effettivo ai video
+                Esempio: href="https://youtube.com/playlist?list=xxxxx"
+                oppure: href="video-vittime.html"
+                ═══════════════════════════════════════════════════════════════════
+                -->
+                <a href="https://drive.google.com/drive/folders/1jFvClgFzJ6znu6RWzkQGEia5to8isEs7?usp=sharing" class="section-button" aria-label="Guarda i video di Vittime di Mafia">
+                    📹 Video
+                </a>
+                <!-- 
+                ═══════════════════════════════════════════════════════════════════
+                INSERISCI IL LINK PER I DOCUMENTI - VITTIME DI MAFIA
+                Sostituisci href="#" con il tuo link effettivo ai documenti
+                Esempio: href="https://drive.google.com/..."
+                oppure: href="documenti-vittime.html"
+                ═══════════════════════════════════════════════════════════════════
+                -->
+                <a href="https://drive.google.com/drive/folders/1h1ducT04Onm0mUFDkpE794WzvX16NHtA?usp=sharing" class="section-button" aria-label="Consulta i documenti di Vittime di Mafia">
+                    📄 Documenti
+                </a>
+            </div>
+            <a href="#top" class="back-to-top" aria-label="Torna all'inizio">
+                ↑ Torna all'inizio
+            </a>
+        </div>
+    </section>
+    <footer>
+        <div class="container">
+            <div class="footer-ornament"></div>
+            <p>Archivio delle Testimonianze &mdash; 5T &mdash; Isis Oscar Romero 2025-2026 </p>
+        </div>
+    </footer>
+</body>
+</html>
+
